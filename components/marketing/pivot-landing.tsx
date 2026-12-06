@@ -26,6 +26,8 @@ import { SUPPORT } from "@/lib/legal";
 
 const wrap = "mx-auto w-full max-w-[1160px] px-6";
 const band = "py-[96px]";
+/** Clears the sticky nav when a link lands on a section, as app/page.tsx does. */
+const anchor = "scroll-mt-[calc(var(--nav-h)+40px)]";
 
 const LOOP = [
   {
@@ -78,7 +80,7 @@ export async function PivotLanding({ signedIn }: { signedIn: boolean }) {
           <p className="mt-4 text-[13px] text-ink-3">No card for the free plan.</p>
         </section>
 
-        <section className={`${wrap} ${band} border-t border-hairline`}>
+        <section id="how" className={`${wrap} ${band} ${anchor} border-t border-hairline`}>
           <SectionHead eyebrow="How it works" title="Three steps, and you approve every post.">
             The chat does the writing. GoodSocials holds what makes it yours:
             your principles, your themes, your numbers and your calendar.
@@ -102,7 +104,7 @@ export async function PivotLanding({ signedIn }: { signedIn: boolean }) {
           </div>
         </section>
 
-        <section className={`${wrap} ${band} border-t border-hairline`}>
+        <section id="platforms" className={`${wrap} ${band} ${anchor} border-t border-hairline`}>
           <SectionHead eyebrow="Platforms" title="One post, written for each feed.">
             LinkedIn publishes automatically today. The chat rewrites the same
             post for the others, each checked against its own limits.
@@ -136,7 +138,7 @@ export async function PivotLanding({ signedIn }: { signedIn: boolean }) {
           </p>
         </section>
 
-        <section id="plans" className={`${wrap} ${band} border-t border-hairline`}>
+        <section id="plans" className={`${wrap} ${band} ${anchor} border-t border-hairline`}>
           <SectionHead eyebrow="Plans" title="Free to start. Paid when it is working.">
             The free plan is the whole loop with limits. The paid plan removes
             them and adds the parts that run without you.

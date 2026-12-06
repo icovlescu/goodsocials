@@ -6,6 +6,7 @@ import { emptyFunnel } from "@/lib/funnel";
 import { funnelActor } from "@/lib/funnel-context";
 import { adminDenied } from "@/lib/admin";
 import { htmlPage } from "@/lib/linkedin/debug-auth";
+import { withBase } from "@/lib/base-path";
 
 /**
  * Sends the signed in member's active profile back to the first onboarding
@@ -66,6 +67,6 @@ export async function GET(request: Request) {
         ? `This account can publish, so the paywall will be skipped. To see it, run <code>npx tsx scripts/set-plan.ts ${email} pro --stop</code> first, and <code>--paid</code> afterwards to restore.`
         : "This account has no active plan, so you will see the paywall. Stripe prices are live: the checkout starts a real 14 day trial, which you can cancel from settings for 0 USD."
     }</p>
-<a class="btn" href="/onboarding">Open onboarding</a>`,
+<a class="btn" href="${withBase("/onboarding")}">Open onboarding</a>`,
   );
 }

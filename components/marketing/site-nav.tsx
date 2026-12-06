@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useEffect, useState } from "react";
 import { Logo } from "./logo";
 import { paymentsHidden } from "@/lib/flags";
+import { isPivot } from "@/lib/base-path";
 import { DEFAULT_PLAN, TRIAL_DAYS, planHref } from "@/lib/plans";
 
 /**
@@ -29,12 +30,21 @@ import { DEFAULT_PLAN, TRIAL_DAYS, planHref } from "@/lib/plans";
  * footage would cut the frame in half and turn a full screen of video into a
  * banner.
  */
-const LINKS = [
+const V1_LINKS = [
   { href: "/#writes", label: "What it writes" },
   { href: "/#how", label: "How it works" },
   { href: "/#who", label: "Who it is for" },
   { href: "/#pricing", label: "Pricing" },
 ];
+
+/** The sections components/marketing/pivot-landing.tsx has. The v1 ones are not on it. */
+const PIVOT_LINKS = [
+  { href: "/#how", label: "How it works" },
+  { href: "/#platforms", label: "Platforms" },
+  { href: "/#plans", label: "Plans" },
+];
+
+const LINKS = isPivot() ? PIVOT_LINKS : V1_LINKS;
 
 export function SiteNav({
   overlay = false,
