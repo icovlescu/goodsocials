@@ -3,6 +3,7 @@ import { Logo } from "./logo";
 import { Streak } from "./streak";
 import { AGENCY_SEATS, GITHUB_REPO, SUPPORT } from "@/lib/legal";
 import { paymentsHidden } from "@/lib/flags";
+import { isPivot } from "@/lib/base-path";
 import { BOARD_HREF, DEFAULT_PLAN } from "@/lib/plans";
 import { COMPARISONS } from "@/lib/content/compare";
 import { POSTS } from "@/lib/content/blog";
@@ -34,15 +35,25 @@ const MONTHS = [
   "Dec",
 ];
 
-const LINKS = [
+const V1_LINKS = [
   { href: "/#writes", label: "What it writes" },
   { href: "/#how", label: "How it works" },
   { href: "/#who", label: "Who it is for" },
   { href: "/pricing", label: "Pricing" },
 ];
 
+/** The sections components/marketing/pivot-landing.tsx has. The v1 ones are not on it. */
+const PIVOT_LINKS = [
+  { href: "/#how", label: "How it works" },
+  { href: "/#platforms", label: "Platforms" },
+  { href: "/#plans", label: "Plans" },
+];
+
+const LINKS = isPivot() ? PIVOT_LINKS : V1_LINKS;
+
+/** Agency seats are a paid plan feature on v2 and not on sale there yet, so v2 leaves the v1 agency page out. */
 const SECONDARY = [
-  { href: "/agencies", label: `Run up to ${AGENCY_SEATS} clients` },
+  ...(isPivot() ? [] : [{ href: "/agencies", label: `Run up to ${AGENCY_SEATS} clients` }]),
   { href: "/tools/linkedin-text-formatter", label: "LinkedIn text formatter" },
   { href: GITHUB_REPO, label: "Open source on GitHub" },
   { href: `mailto:${SUPPORT}`, label: SUPPORT },
