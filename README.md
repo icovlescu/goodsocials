@@ -35,7 +35,7 @@
 
 ## This fork: GoodSocials v2
 
-GoodSocials was created by [Pavel Kucherbaev](https://github.com/pavelk2/goodsocials). This fork, maintained by
+GoodSocials was created by **Pavel Kucherbaev**: original repository [pavelk2/goodsocials](https://github.com/pavelk2/goodsocials), MIT license (his copyright notice is kept in [LICENSE](LICENSE)). This fork, maintained by
 Iulian Mihai Covlescu, adds **v2**, the pivot product, built from the same code base with Claude Code:
 
 - **A connector for any AI chat.** GoodSocials as a remote MCP server with an OAuth 2.1 server (dynamic client
