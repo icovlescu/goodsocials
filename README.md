@@ -33,6 +33,23 @@
 
 ---
 
+## This fork: GoodSocials v2
+
+GoodSocials was created by [Pavel Kucherbaev](https://github.com/pavelk2/goodsocials). This fork, maintained by
+Iulian Mihai Covlescu, adds **v2**, the pivot product, built from the same code base with Claude Code:
+
+- **A connector for any AI chat.** GoodSocials as a remote MCP server with an OAuth 2.1 server (dynamic client
+  registration, PKCE), so Claude, ChatGPT or any client with remote MCP writes the posts on the member's own plan,
+  while GoodSocials keeps the brand, business data, board, schedule and publishing
+  ([docs/MCP-CONNECTOR.md](docs/MCP-CONNECTOR.md)).
+- **v2 at `/v2`.** A base path for every route, Auth.js and OAuth issuer, a new landing page, and a free tier that
+  runs without any server-side AI keys ([docs/V2.md](docs/V2.md)).
+- **Operations.** Database migrations on every build behind an advisory lock, admin pages by sign-in, separate
+  crons and database for v2, and a link crawl that fixed dead links on the v2 landing.
+
+Each change went in as one pull request with what was and was not checked
+([#1–#6](https://github.com/icovlescu/goodsocials/pulls?q=is%3Apr+is%3Amerged)).
+
 ## What it is
 
 An approval queue for your LinkedIn feed. The agent writes, you approve, the
